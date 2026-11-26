@@ -1,0 +1,1973 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===================================================================
+       SYLLABUS TOPIC: HTML Document Structure & SEO Fundamentals
+       - <!DOCTYPE html> tells the browser this is an HTML5 document
+       - <meta charset="UTF-8"> handles character encoding
+       - <meta name="viewport"> enables mobile-responsive design
+       - <meta name="description"> and <title> are essential for SEO
+       =================================================================== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Peer Study Partner Finder - Connect with B.Tech CSE classmates based on subjects, schedules, and study preferences.">
+  <meta name="keywords" content="Study Partner, BTech CSE, Peer Learning, Study Groups, Engineering">
+  <meta name="author" content="Group 35, 39, 40">
+  <title>StudySync | Peer Study Partner Finder</title>
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <style>
+/* ==========================================================================
+   PEER STUDY PARTNER FINDER - STYLESHEET
+   Syllabus Coverage:
+   1. CSS Variables (:root)
+   2. CSS Box Model (Margin, Border, Padding, Box-Sizing)
+   3. CSS Selectors & Specificity (Element, Class, ID, Attribute, Pseudo-classes/elements)
+   4. Colors, Backgrounds, Units & Measurements (px, rem, %, vh)
+   5. Typography & Text Styling
+   6. Positioning Techniques (Sticky, Relative, Absolute, Fixed)
+   7. Flexbox & CSS Grid Layouts
+   8. Responsive Web Design (@media queries)
+   9. CSS Transitions & Animations (@keyframes)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS VARIABLES (:root)
+   Enables reusable theme tokens throughout the stylesheet.
+   -------------------------------------------------------------------------- */
+:root {
+  --primary: #2563eb;          /* Vibrant Royal Blue */
+  --primary-hover: #1d4ed8;
+  --secondary: #0f172a;        /* Deep Slate Navy */
+  --accent: #10b981;           /* Emerald Green */
+  --accent-danger: #ef4444;    /* Red for Decline/Report */
+  --bg-page: #f8fafc;          /* Light Gray-Blue Background */
+  --bg-surface: #ffffff;       /* Card & Container White */
+  --text-main: #1e293b;        /* High-contrast readable dark text */
+  --text-muted: #64748b;       /* Subtle text for timestamps/subtitles */
+  --border-color: #e2e8f0;     /* Clean border */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --transition-speed: 0.25s;
+}
+
+/* --------------------------------------------------------------------------
+   2. BOX MODEL RESET & BASE TYPOGRAPHY
+   Using box-sizing: border-box ensures padding/borders don't exceed element width.
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px; /* Base unit: 1rem = 16px */
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   3. HEADER & NAVIGATION (Positioning: Sticky + Flexbox)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky; /* Stays fixed at the top when scrolling */
+  top: 0;
+  z-index: 1000;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.85rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  color: var(--primary);
+  /* CSS Animation for Logo */
+  animation: pulse 2.5s infinite;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--secondary);
+}
+
+.logo-text span {
+  color: var(--primary);
+}
+
+.tagline {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation List */
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-speed), background-color var(--transition-speed);
+}
+
+/* Pseudo-Class: Hover & Active State */
+.nav-link:hover {
+  color: var(--primary);
+  background-color: #eff6ff;
+}
+
+.nav-link.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.btn-nav {
+  background-color: var(--primary);
+  color: #ffffff !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.btn-nav:hover {
+  background-color: var(--primary-hover) !important;
+}
+
+.badge {
+  display: inline-block;
+  background-color: var(--accent-danger);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  margin-left: 0.25rem;
+}
+
+.badge-sub {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. MAIN CONTENT & HERO SECTION
+   -------------------------------------------------------------------------- */
+.main-content {
+  flex: 1;
+  max-width: 100%;
+  width: 100%;
+  margin: 1.5rem auto;
+  padding: 0 2.5rem;
+}
+
+.hero-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: #ffffff;
+  padding: 3rem 2.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 2.5rem;
+}
+
+.hero-text {
+  flex: 1.5;
+}
+
+.pill-tag {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.18);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 0.4px;
+}
+
+.hero-text h2 {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.hero-text p {
+  font-size: 1.05rem;
+  color: #e0e7ff;
+  margin-bottom: 1.5rem;
+  max-width: 580px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+/* Box Model Demonstration: Stats Card */
+.hero-stats-card {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--text-main);
+  padding: 1.75rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-stats-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  color: var(--secondary);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.stats-list dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 0.75rem;
+}
+
+.stats-list dd {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--secondary);
+  margin-left: 0;
+}
+
+mark {
+  background-color: #fef08a;
+  padding: 0.1rem 0.35rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   5. BUTTONS & SHARED CONTROLS
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.65rem 1.3rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition-speed) ease;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: #f1f5f9;
+}
+
+.btn-success {
+  background-color: var(--accent);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #059669;
+}
+
+.btn-danger {
+  background-color: #fee2e2;
+  color: var(--accent-danger);
+  border: 1px solid #fca5a5;
+}
+
+.btn-danger:hover {
+  background-color: var(--accent-danger);
+  color: #ffffff;
+}
+
+.btn-large {
+  padding: 0.85rem 1.8rem;
+  font-size: 1.05rem;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.btn-text-danger {
+  background: none;
+  border: none;
+  color: var(--accent-danger);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-speed);
+}
+
+.btn-text-danger:hover {
+  background-color: #fee2e2;
+}
+
+/* --------------------------------------------------------------------------
+   6. SECTION HEADINGS & LAYOUT
+   -------------------------------------------------------------------------- */
+.section-container {
+  margin-bottom: 3.5rem;
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.section-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. FORM STYLING & ATTRIBUTE SELECTORS
+   -------------------------------------------------------------------------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  background-color: var(--bg-surface);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+  min-width: 200px;
+}
+
+.search-group {
+  flex: 2;
+  min-width: 260px;
+}
+
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.required {
+  color: var(--accent-danger);
+}
+
+/* Attribute Selectors for Form Controls */
+input[type="text"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: #ffffff;
+  color: var(--text-main);
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+/* Pseudo-Class: Focus */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Pseudo-Element: ::placeholder */
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. CSS GRID LAYOUT - PARTNER PROFILE CARDS
+   -------------------------------------------------------------------------- */
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.partner-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* CSS Transitions for Card Hover */
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: #cbd5e1;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.avatar-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, #60a5fa 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.card-title h3 {
+  font-size: 1.15rem;
+  color: var(--secondary);
+}
+
+.card-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+
+.tag-subject {
+  background-color: #dbeafe;
+  color: #1e40af;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.tag-mode {
+  background-color: #ecfdf5;
+  color: #065f46;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.card-bio {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.card-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-color);
+  padding-top: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. REQUESTS SECTION (Accept / Reject Feature)
+   -------------------------------------------------------------------------- */
+.requests-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.request-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-speed) ease;
+}
+
+.request-info {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.request-info h4 {
+  font-size: 1.05rem;
+  color: var(--secondary);
+}
+
+.request-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.meta-text {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. TABLE STYLING & DATA REPRESENTATION
+   -------------------------------------------------------------------------- */
+.table-responsive {
+  overflow-x: auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.schedule-table caption {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  background-color: #f8fafc;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.schedule-table th,
+.schedule-table td {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-color);
+}
+
+.schedule-table thead th {
+  background-color: #f1f5f9;
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+/* Pseudo-Class: :nth-child for zebra striping */
+.schedule-table tbody tr:nth-child(even) {
+  background-color: #fbfcfe;
+}
+
+.slot-free {
+  background-color: #f0fdf4;
+  color: #166534;
+  font-weight: 600;
+}
+
+.slot-busy {
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+.slot-special {
+  background-color: #eff6ff;
+  color: #1e40af;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   11. MESSAGING & SAFETY GRID
+   -------------------------------------------------------------------------- */
+.chat-and-safety-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+.chat-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+}
+
+.chat-header {
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8fafc;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+}
+
+.status-dot.online {
+  background-color: #10b981;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: #fdfdfd;
+}
+
+.msg {
+  max-width: 75%;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  position: relative;
+}
+
+.msg-received {
+  align-self: flex-start;
+  background-color: #f1f5f9;
+  color: var(--text-main);
+  border-bottom-left-radius: 2px;
+}
+
+.msg-sent {
+  align-self: flex-end;
+  background-color: var(--primary);
+  color: #ffffff;
+  border-bottom-right-radius: 2px;
+}
+
+.msg-time {
+  display: block;
+  font-size: 0.65rem;
+  margin-top: 0.25rem;
+  opacity: 0.75;
+  text-align: right;
+}
+
+.chat-input-bar {
+  display: flex;
+  padding: 0.75rem;
+  border-top: 1px solid var(--border-color);
+  gap: 0.5rem;
+}
+
+.privacy-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.privacy-panel h3 {
+  font-size: 1.1rem;
+  color: var(--secondary);
+  margin-bottom: 1rem;
+}
+
+.form-checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.form-checkbox-group input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: var(--primary);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 1.25rem 0;
+}
+
+.safety-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   12. PROFILE REGISTRATION FORM
+   -------------------------------------------------------------------------- */
+.form-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+fieldset {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+legend {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  padding: 0 0.5rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 0.35rem;
+}
+
+.radio-group label {
+  font-weight: 400;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.range-display {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+.form-submit-row {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   13. MULTIMEDIA & IFRAME SECTION
+   -------------------------------------------------------------------------- */
+.multimedia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.media-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.media-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+  color: var(--secondary);
+}
+
+.media-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.full-width-media {
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+.embedded-frame {
+  width: 100%;
+  height: 200px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+figcaption {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   14. FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--secondary);
+  color: #cbd5e1;
+  padding: 3rem 1.5rem 2rem;
+  margin-top: auto;
+}
+
+.footer-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.footer-col h4 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.footer-col p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  color: #94a3b8;
+}
+
+/* --------------------------------------------------------------------------
+   15. TOAST NOTIFICATION (Fixed Position & Keyframe Animation)
+   -------------------------------------------------------------------------- */
+.toast-popup {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: var(--secondary);
+  color: #ffffff;
+  padding: 0.9rem 1.4rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: none;
+  z-index: 2000;
+  border-left: 4px solid var(--accent);
+}
+
+.toast-popup.show {
+  display: block;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   16. CSS ANIMATIONS (@keyframes)
+   -------------------------------------------------------------------------- */
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   17. RESPONSIVE DESIGN (@media Queries)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .hero-banner {
+    flex-direction: column;
+    padding: 2rem 1.5rem;
+  }
+
+  .chat-and-safety-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-container {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .main-nav ul {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .request-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .request-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       SYLLABUS TOPIC: Semantic HTML - Header & Navigation
+       Semantic tags give clear meaning to both browser and search engines.
+       =================================================================== -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand">
+        <!-- SYLLABUS TOPIC: SVG Graphics (Scalable Vector Graphics) -->
+        <svg class="logo-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="StudySync Logo">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"></path>
+          <path d="M6 6h10"></path>
+          <path d="M6 10h10"></path>
+          <path d="M18 14l-4 4-2-2"></path>
+        </svg>
+        <div>
+          <h1 class="logo-text">Study<span>Sync</span></h1>
+          <p class="tagline">Peer Study Partner Finder</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Main Navigation">
+        <!-- SYLLABUS TOPIC: Lists & Hyperlinks -->
+        <ul>
+          <li><a href="#find-partners" class="nav-link active">Find Partners</a></li>
+          <li><a href="#requests" class="nav-link">Requests <span class="badge" id="request-badge">2</span></a></li>
+          <li><a href="#schedule" class="nav-link">Schedule</a></li>
+          <li><a href="#messages" class="nav-link">Messages</a></li>
+          <li><a href="#create-profile" class="nav-link btn-nav">+ Create Profile</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       SYLLABUS TOPIC: Semantic HTML - Main Content & Hero Section
+       =================================================================== -->
+  <main class="main-content">
+
+    <!-- Hero / Problem Statement Banner -->
+    <section class="hero-banner">
+      <div class="hero-text">
+        <span class="pill-tag">B.Tech CSE &bull; Semester 1 Collaboration</span>
+        <h2>Find Your Ideal Study Partner for Difficult Subjects</h2>
+        <p>
+          Students often struggle to find peers with <strong>compatible subjects</strong> and 
+          <em>flexible schedules</em>. <strong>StudySync</strong> matches you based on syllabus topics, 
+          availability, and shared study habits.
+        </p>
+        <div class="hero-actions">
+          <a href="#find-partners" class="btn btn-primary">Browse Partners</a>
+          <a href="#create-profile" class="btn btn-secondary">Join as Partner</a>
+        </div>
+      </div>
+
+      <!-- Quick Stats Card using Box Model -->
+      <aside class="hero-stats-card">
+        <h3>Platform Highlights</h3>
+        <!-- SYLLABUS TOPIC: Description List (<dl>, <dt>, <dd>) -->
+        <dl class="stats-list">
+          <dt>Matching Algorithm</dt>
+          <dd>Subjects + Free Timings + Mode</dd>
+          <dt>Active CSE Peers</dt>
+          <dd>120+ Students enrolled</dd>
+          <dt>Top Subjects</dt>
+          <dd><mark>Data Structures</mark>, <mark>Maths-1</mark>, <mark>Web Tech</mark></dd>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- ===================================================================
+         SYLLABUS TOPIC: Forms, Form Controls, and Search Filters
+         =================================================================== -->
+    <section id="find-partners" class="section-container">
+      <div class="section-header">
+        <h2>Find Study Partners</h2>
+        <p>Filter students by subject, study mode, and availability.</p>
+      </div>
+
+      <form id="filter-form" class="filter-bar" onsubmit="event.preventDefault();">
+        <!-- Text Search with placeholder -->
+        <div class="form-group search-group">
+          <label for="search-input">Search by Name or Topic:</label>
+          <input type="search" id="search-input" placeholder="e.g. Aarav, Recursion, Matrices...">
+        </div>
+
+        <!-- Dropdown select -->
+        <div class="form-group">
+          <label for="subject-filter">Subject:</label>
+          <select id="subject-filter">
+            <option value="all">All Subjects</option>
+            <option value="Data Structures & Algorithms">Data Structures & Algorithms</option>
+            <option value="Mathematics-I">Mathematics-I</option>
+            <option value="Web Technologies">Web Technologies</option>
+            <option value="Digital Electronics">Digital Electronics</option>
+            <option value="Python Programming">Python Programming</option>
+          </select>
+        </div>
+
+        <!-- Dropdown select for Study Mode -->
+        <div class="form-group">
+          <label for="mode-filter">Study Mode:</label>
+          <select id="mode-filter">
+            <option value="all">Any Mode</option>
+            <option value="Online (Google Meet/Discord)">Online</option>
+            <option value="Library / Campus">Library / Campus</option>
+            <option value="Hybrid">Hybrid</option>
+          </select>
+        </div>
+
+        <button type="button" id="reset-filter-btn" class="btn btn-secondary">Reset</button>
+      </form>
+
+      <!-- Student Partner Profile Cards Grid -->
+      <div id="partner-grid" class="partner-grid">
+        <!-- Rendered dynamically by JavaScript to demonstrate JS Data Types & DOM -->
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SYLLABUS TOPIC: Partner Requests (Accept / Reject Feature)
+         =================================================================== -->
+    <section id="requests" class="section-container">
+      <div class="section-header">
+        <h2>Partner Requests & Inquiries</h2>
+        <p>Accept or decline study invites from peers.</p>
+      </div>
+
+      <div class="requests-wrapper">
+        <!-- Request Card 1 -->
+        <article class="request-card" id="req-1">
+          <div class="request-info">
+            <div class="avatar-circle">NP</div>
+            <div>
+              <h4>Neha Patel <span class="badge badge-sub">CSE - Sec B</span></h4>
+              <p>Wants to study: <strong>Mathematics-I (Eigenvalues & Calculus)</strong></p>
+              <small class="meta-text">Available: Weekday Evenings (6 PM - 8 PM) &bull; Mode: Online</small>
+            </div>
+          </div>
+          <div class="request-actions">
+            <button class="btn btn-success" onclick="handleRequest('req-1', 'accepted', 'Neha Patel')">Accept</button>
+            <button class="btn btn-danger" onclick="handleRequest('req-1', 'declined', 'Neha Patel')">Decline</button>
+          </div>
+        </article>
+
+        <!-- Request Card 2 -->
+        <article class="request-card" id="req-2">
+          <div class="request-info">
+            <div class="avatar-circle">RK</div>
+            <div>
+              <h4>Rohan Kulkarni <span class="badge badge-sub">CSE - Sec A</span></h4>
+              <p>Wants to study: <strong>Data Structures (Linked Lists & Trees)</strong></p>
+              <small class="meta-text">Available: Saturdays (10 AM - 1 PM) &bull; Mode: Central Library</small>
+            </div>
+          </div>
+          <div class="request-actions">
+            <button class="btn btn-success" onclick="handleRequest('req-2', 'accepted', 'Rohan Kulkarni')">Accept</button>
+            <button class="btn btn-danger" onclick="handleRequest('req-2', 'declined', 'Rohan Kulkarni')">Decline</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SYLLABUS TOPIC: Tables & Data Representation - Availability Matrix
+         =================================================================== -->
+    <section id="schedule" class="section-container">
+      <div class="section-header">
+        <h2>Shared Study Availability Timetable</h2>
+        <p>Overview of popular peer study slots across the CSE department.</p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="schedule-table">
+          <caption>Table 1.1: Common Peer Study Slot Availability</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Morning (8am - 10am)</th>
+              <th scope="col">Afternoon (1pm - 3pm)</th>
+              <th scope="col">Evening (5pm - 7pm)</th>
+              <th scope="col">Night (8pm - 10pm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Monday</th>
+              <td class="slot-free">Maths Tutorial</td>
+              <td class="slot-busy">College Labs</td>
+              <td class="slot-free">Web Tech Revision</td>
+              <td class="slot-free">Open Study Group</td>
+            </tr>
+            <tr>
+              <th scope="row">Wednesday</th>
+              <td class="slot-busy">DSA Lectures</td>
+              <td class="slot-free">Library Coding</td>
+              <td class="slot-busy">Physics Lab</td>
+              <td class="slot-free">DSA Problem Solving</td>
+            </tr>
+            <tr>
+              <th scope="row">Friday</th>
+              <td class="slot-free">Digital Electronics</td>
+              <td class="slot-busy">Workshop</td>
+              <td class="slot-free">Project Discussion</td>
+              <td class="slot-free">Mock Quiz Prep</td>
+            </tr>
+            <tr>
+              <th scope="row">Saturday</th>
+              <td colspan="2" class="slot-special">Weekend Hackathon / Extended Group Study (10am - 2pm)</td>
+              <td class="slot-free">Doubt Clearing</td>
+              <td class="slot-free">Relaxed Coding</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SYLLABUS TOPIC: Messaging & Privacy / Safety Controls
+         =================================================================== -->
+    <section id="messages" class="section-container">
+      <div class="section-header">
+        <h2>Direct Peer Messaging & Safety Controls</h2>
+        <p>Coordinate study sessions safely with built-in privacy protection.</p>
+      </div>
+
+      <div class="chat-and-safety-grid">
+        <!-- Messaging Simulation Box -->
+        <article class="chat-box">
+          <div class="chat-header">
+            <div class="chat-user-status">
+              <span class="status-dot online"></span>
+              <strong>Aarav Sharma</strong> (Matched Partner - DSA)
+            </div>
+            <div class="safety-tools">
+              <!-- Report & Block Buttons -->
+              <button type="button" class="btn-text-danger" onclick="reportUser('Aarav Sharma')">&#9873; Report</button>
+              <button type="button" class="btn-text-danger" onclick="blockUser('Aarav Sharma')">&#128683; Block</button>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <div class="msg msg-received">
+              <p>Hey! I saw you are preparing for the upcoming Data Structures test on Stacks and Queues.</p>
+              <span class="msg-time">5:15 PM</span>
+            </div>
+            <div class="msg msg-sent">
+              <p>Yes! Are you free today at 6 PM in the central library or on Google Meet?</p>
+              <span class="msg-time">5:17 PM</span>
+            </div>
+            <div class="msg msg-received">
+              <p>Google Meet works best! Let's solve the assignment questions together.</p>
+              <span class="msg-time">5:20 PM</span>
+            </div>
+          </div>
+
+          <form class="chat-input-bar" onsubmit="sendChatMessage(event)">
+            <input type="text" id="chat-input" placeholder="Type your study message..." required>
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </article>
+
+        <!-- Privacy & Safety Settings Panel -->
+        <aside class="privacy-panel">
+          <h3>Privacy & Match Preferences</h3>
+          <form id="privacy-form">
+            <div class="form-checkbox-group">
+              <input type="checkbox" id="privacy-hide-phone" checked>
+              <label for="privacy-hide-phone">Hide phone number (allow email/chat only)</label>
+            </div>
+            <div class="form-checkbox-group">
+              <input type="checkbox" id="privacy-same-branch" checked>
+              <label for="privacy-same-branch">Show my profile to verified B.Tech CSE students only</label>
+            </div>
+            <div class="form-checkbox-group">
+              <input type="checkbox" id="privacy-notifications" checked>
+              <label for="privacy-notifications">Email me when a study request is received</label>
+            </div>
+
+            <hr class="divider">
+
+            <h4>Report / Safety Notice</h4>
+            <p class="safety-desc">
+              All students must adhere to the College Honor Code. Unsolicited spam, harassment, or inappropriate conduct will lead to an immediate account suspension.
+            </p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SYLLABUS TOPIC: Semantic HTML and Forms - Comprehensive Registration
+         Includes: input types, attributes, validation, fieldset, datalist
+         =================================================================== -->
+    <section id="create-profile" class="section-container">
+      <div class="section-header">
+        <h2>Create / Update Your Study Profile</h2>
+        <p>Complete this form with your subjects and preferred study habits to start matching.</p>
+      </div>
+
+      <div class="form-card">
+        <form id="profile-form" onsubmit="handleProfileSubmit(event)">
+          
+          <!-- Fieldset 1: Basic Student Info -->
+          <fieldset>
+            <legend>1. Student Information</legend>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="fullname">Full Name <span class="required">*</span>:</label>
+                <input type="text" id="fullname" name="fullname" required placeholder="e.g. Priya Sharma" minlength="3">
+              </div>
+
+              <div class="form-group">
+                <label for="rollno">University Roll Number <span class="required">*</span>:</label>
+                <input type="text" id="rollno" name="rollno" required placeholder="e.g. 24BCSE101" pattern="[0-9A-Za-z]{6,12}" title="6 to 12 alphanumeric characters">
+              </div>
+
+              <div class="form-group">
+                <label for="college-email">College Email ID <span class="required">*</span>:</label>
+                <input type="email" id="college-email" name="college-email" required placeholder="name@college.edu">
+              </div>
+
+              <div class="form-group">
+                <label for="semester">Semester & Branch:</label>
+                <select id="semester" name="semester">
+                  <option value="1">1st Semester - B.Tech CSE</option>
+                  <option value="2">2nd Semester - B.Tech CSE</option>
+                  <option value="3">3rd Semester - B.Tech CSE</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Fieldset 2: Study Subject & Datalist -->
+          <fieldset>
+            <legend>2. Subject & Skill Requirements</legend>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="primary-subject">Primary Subject You Need Help With <span class="required">*</span>:</label>
+                <!-- SYLLABUS TOPIC: Input with <datalist> -->
+                <input list="subjects-list" id="primary-subject" name="primary-subject" required placeholder="Select or type subject">
+                <datalist id="subjects-list">
+                  <option value="Data Structures & Algorithms">
+                  <option value="Mathematics-I (Calculus & Linear Algebra)">
+                  <option value="Web Technologies (HTML, CSS, JS)">
+                  <option value="Digital Electronics & Logic Design">
+                  <option value="Computer Organization">
+                  <option value="Python Programming">
+                </datalist>
+              </div>
+
+              <div class="form-group">
+                <label for="strength-subject">Subject You Can Help Others With:</label>
+                <input type="text" id="strength-subject" name="strength-subject" placeholder="e.g. C Programming, High School Maths">
+              </div>
+            </div>
+
+            <!-- Radio Buttons for Study Preference -->
+            <div class="form-group mt-3">
+              <label>Preferred Study Environment:</label>
+              <div class="radio-group">
+                <label><input type="radio" name="study_mode" value="Online" checked> Online (Meet / Discord)</label>
+                <label><input type="radio" name="study_mode" value="Library"> College Library</label>
+                <label><input type="radio" name="study_mode" value="Hostel / Common Room"> Hostel / Study Hall</label>
+                <label><input type="radio" name="study_mode" value="Hybrid"> Hybrid / Flexible</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Fieldset 3: Availability & Hours -->
+          <fieldset>
+            <legend>3. Availability & Commitment</legend>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="study-hours">Hours per week committed to peer study:</label>
+                <input type="range" id="study-hours" name="study-hours" min="2" max="20" value="6" oninput="document.getElementById('hours-val').textContent = this.value + ' hrs/week'">
+                <span id="hours-val" class="range-display">6 hrs/week</span>
+              </div>
+
+              <div class="form-group">
+                <label for="best-time">Best Time Slot:</label>
+                <select id="best-time" name="best-time">
+                  <option value="Early Morning (6 AM - 8 AM)">Early Morning (6 AM - 8 AM)</option>
+                  <option value="After College (4 PM - 6 PM)">After College (4 PM - 6 PM)</option>
+                  <option value="Evening (7 PM - 9 PM)" selected>Evening (7 PM - 9 PM)</option>
+                  <option value="Late Night (9 PM - 11 PM)">Late Night (9 PM - 11 PM)</option>
+                  <option value="Weekends Only">Weekends Only</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group mt-3">
+              <label for="bio">Short Bio & Study Goal (min 10 characters):</label>
+              <textarea id="bio" name="bio" rows="3" minlength="10" placeholder="e.g. Preparing for mid-term exams. Looking for a partner who wants to solve practice papers together daily." required></textarea>
+            </div>
+          </fieldset>
+
+          <div class="form-submit-row">
+            <button type="submit" class="btn btn-primary btn-large">Register Study Profile</button>
+            <button type="reset" class="btn btn-secondary">Clear Fields</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SYLLABUS TOPIC: Multimedia Elements (Audio, Video, Iframe)
+         =================================================================== -->
+    <section class="section-container multimedia-section">
+      <div class="section-header">
+        <h2>Study Resources & Multimedia Guidance</h2>
+        <p>Demonstrating HTML5 audio, video, and iframe embedding.</p>
+      </div>
+
+      <div class="multimedia-grid">
+        <!-- Audio Player Demo -->
+        <article class="media-card">
+          <h3>Study Focus Timer Sound</h3>
+          <p>Audio cues help keep study sprints focused (Pomodoro technique).</p>
+          <figure>
+            <audio controls class="full-width-media">
+              <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
+              Your browser does not support the audio element.
+            </audio>
+            <figcaption>Audio 1.1: Audio element demonstration with controls</figcaption>
+          </figure>
+        </article>
+
+        <!-- Video Player Demo -->
+        <article class="media-card">
+          <h3>Effective Group Study Habits</h3>
+          <p>HTML5 native video player with controls.</p>
+          <figure>
+            <video controls poster="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&auto=format&fit=crop&q=80" class="full-width-media">
+              <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <figcaption>Video 1.1: Native HTML5 video player demo</figcaption>
+          </figure>
+        </article>
+
+        <!-- Iframe Demo -->
+        <article class="media-card">
+          <h3>Interactive Campus Library Map (Iframe)</h3>
+          <p>Embedded map to locate physical peer study zones.</p>
+          <iframe 
+            class="embedded-frame"
+            src="https://maps.google.com/maps?q=Central%20Library&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+            title="Campus Study Zone Map"
+            loading="lazy">
+          </iframe>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================
+       SYLLABUS TOPIC: Semantic HTML - Footer & Best Practices
+       =================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>StudySync CSE Portal</h4>
+        <p>Built for B.Tech Computer Science & Engineering - 1st Semester Project Assignment.</p>
+        <p><small>&copy; 2026 StudySync Team (Roll No: 35, 39, 40). All rights reserved.</small></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Syllabus Checklist</h4>
+        <ul class="footer-links">
+          <li>&check; Semantic HTML5 Structure</li>
+          <li>&check; HTML Forms & Validation</li>
+          <li>&check; CSS Grid & Flexbox</li>
+          <li>&check; CSS Variables & Transitions</li>
+          <li>&check; JS Variables & Data Types</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Need Technical Help?</h4>
+        <p>Check the project code comments or viva notes provided in the documentation folder.</p>
+        <a href="#create-profile" class="btn btn-secondary btn-sm">Join StudySync</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Popup (Triggered via JavaScript) -->
+  <aside id="toast-notification" class="toast-popup" role="alert" aria-live="polite">
+    <span id="toast-message">Notification message</span>
+  </aside>
+
+  <!-- External JavaScript File -->
+  <script src="script.js"></script>
+  <script>
+/**
+ * ==============================================================================
+ * PEER STUDY PARTNER FINDER - JAVASCRIPT FUNDAMENTALS
+ * Syllabus Topic:
+ * 1. Variables and Constants (const vs let)
+ * 2. Data Types:
+ *    - Primitive: String, Number, Boolean, Null, Undefined
+ *    - Non-Primitive: Object, Array
+ * 3. Basic DOM Interaction & Event Handling
+ * ==============================================================================
+ */
+
+// ------------------------------------------------------------------------------
+// 1. VARIABLES & CONSTANTS DECLARATION
+// - 'const': used for variables that should never be reassigned.
+// - 'let': used for variables whose values will change over time.
+// ------------------------------------------------------------------------------
+
+// String data type (Constant)
+const APP_NAME = "StudySync";
+
+// Number data type (Let - will change when requests are accepted/declined)
+let pendingRequestCount = 2;
+
+// Boolean data type (User login / active status)
+let isUserLoggedIn = true;
+
+// ------------------------------------------------------------------------------
+// 2. DATA TYPES: ARRAY OF OBJECTS (Partner Profiles)
+// Demonstrating Strings, Numbers, Booleans, Arrays, and Objects.
+// ------------------------------------------------------------------------------
+const initialPartners = [
+  {
+    id: 1,                                        // Number
+    name: "Aarav Sharma",                         // String
+    initials: "AS",                               // String
+    branch: "B.Tech CSE - 1st Sem",               // String
+    primarySubject: "Data Structures & Algorithms", // String
+    secondarySubject: "Python",                   // String
+    studyMode: "Online (Google Meet/Discord)",    // String
+    availability: "Evenings (6 PM - 8 PM)",       // String
+    rating: 4.8,                                  // Number (Floating point)
+    hoursPerWeek: 6,                              // Number (Integer)
+    isVerified: true,                             // Boolean
+    bio: "Focusing on Recursion, Linked Lists, and Stacks. Looking for a partner to solve 2-3 LeetCode problems daily."
+  },
+  {
+    id: 2,
+    name: "Diya Verma",
+    initials: "DV",
+    branch: "B.Tech CSE - 1st Sem",
+    primarySubject: "Mathematics-I",
+    secondarySubject: "Calculus",
+    studyMode: "Library / Campus",
+    availability: "Afternoon (2 PM - 4 PM)",
+    rating: 4.9,
+    hoursPerWeek: 8,
+    isVerified: true,
+    bio: "Need help with Eigenvalues, Matrices, and Differential Equations. Can explain C programming logic in return!"
+  },
+  {
+    id: 3,
+    name: "Karan Mehta",
+    initials: "KM",
+    branch: "B.Tech CSE - 1st Sem",
+    primarySubject: "Web Technologies",
+    secondarySubject: "HTML & CSS",
+    studyMode: "Hybrid",
+    availability: "Night (8 PM - 10 PM)",
+    rating: 4.7,
+    hoursPerWeek: 5,
+    isVerified: true,
+    bio: "Building responsive frontends and practicing CSS Grid/Flexbox layouts. Let's build small projects together."
+  },
+  {
+    id: 4,
+    name: "Sneha Reddy",
+    initials: "SR",
+    branch: "B.Tech CSE - 1st Sem",
+    primarySubject: "Digital Electronics",
+    secondarySubject: "Logic Gates",
+    studyMode: "Library / Campus",
+    availability: "Mornings (8 AM - 10 AM)",
+    rating: 4.6,
+    hoursPerWeek: 4,
+    isVerified: false,
+    bio: "Struggling with Boolean Algebra simplification and K-Maps. Need an accountability partner for mid-term exams."
+  },
+  {
+    id: 5,
+    name: "Vikram Iyer",
+    initials: "VI",
+    branch: "B.Tech CSE - 1st Sem",
+    primarySubject: "Python Programming",
+    secondarySubject: "Data Structures",
+    studyMode: "Online (Google Meet/Discord)",
+    availability: "Weekends Only",
+    rating: 4.8,
+    hoursPerWeek: 10,
+    isVerified: true,
+    bio: "Practicing Python basics, control flow, functions, and string manipulation. Available for weekend marathon sessions."
+  }
+];
+
+// In-memory working copy of partners (Let allows array mutations)
+let partnersList = [...initialPartners];
+
+// ------------------------------------------------------------------------------
+// 3. DOM ELEMENTS SELECTION
+// ------------------------------------------------------------------------------
+const partnerGrid = document.getElementById("partner-grid");
+const searchInput = document.getElementById("search-input");
+const subjectFilter = document.getElementById("subject-filter");
+const modeFilter = document.getElementById("mode-filter");
+const resetFilterBtn = document.getElementById("reset-filter-btn");
+const requestBadge = document.getElementById("request-badge");
+const toastElement = document.getElementById("toast-notification");
+const toastMessage = document.getElementById("toast-message");
+
+// ------------------------------------------------------------------------------
+// 4. FUNCTION TO RENDER PARTNER CARDS
+// Dynamically constructs HTML elements using template literals
+// ------------------------------------------------------------------------------
+function renderPartners(partners) {
+  // Clear existing cards
+  partnerGrid.innerHTML = "";
+
+  if (partners.length === 0) {
+    partnerGrid.innerHTML = `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; background: #fff; border-radius: 8px;">
+        <p style="color: #64748b; font-size: 1.1rem;">No matching study partners found.</p>
+        <p style="font-size: 0.9rem; color: #94a3b8;">Try clearing the search query or selecting "All Subjects".</p>
+      </div>
+    `;
+    return;
+  }
+
+  // Loop through partners array using forEach
+  partners.forEach(function (partner) {
+    const card = document.createElement("article");
+    card.className = "partner-card";
+
+    card.innerHTML = `
+      <div>
+        <div class="card-top">
+          <div class="avatar-circle">${partner.initials}</div>
+          <div class="card-title">
+            <h3>${partner.name}</h3>
+            <span class="card-subtitle">${partner.branch}</span>
+          </div>
+        </div>
+
+        <div class="card-tags">
+          <span class="tag-subject">${partner.primarySubject}</span>
+          <span class="tag-mode">${partner.studyMode.split(" ")[0]}</span>
+        </div>
+
+        <p class="card-bio">${partner.bio}</p>
+
+        <div class="card-meta">
+          <strong>Timing:</strong> ${partner.availability} <br>
+          <strong>Hours:</strong> ${partner.hoursPerWeek} hrs/week &bull; 
+          <strong>Rating:</strong> &#9733; ${partner.rating}
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-primary btn-sm" onclick="sendPartnerRequest(${partner.id}, '${partner.name}')">
+          Send Request
+        </button>
+        <button class="btn btn-secondary btn-sm" onclick="previewProfile('${partner.name}')">
+          View Profile
+        </button>
+      </div>
+    `;
+
+    partnerGrid.appendChild(card);
+  });
+}
+
+// ------------------------------------------------------------------------------
+// 5. FILTERING LOGIC (Demonstrating Strings, Conditionals & Loops)
+// ------------------------------------------------------------------------------
+function filterPartners() {
+  const query = searchInput.value.toLowerCase().trim();
+  const selectedSubject = subjectFilter.value;
+  const selectedMode = modeFilter.value;
+
+  const filtered = partnersList.filter(function (partner) {
+    // String matching
+    const matchesSearch = 
+      partner.name.toLowerCase().includes(query) ||
+      partner.primarySubject.toLowerCase().includes(query) ||
+      partner.bio.toLowerCase().includes(query);
+
+    // Subject dropdown check
+    const matchesSubject = (selectedSubject === "all") || (partner.primarySubject === selectedSubject);
+
+    // Mode dropdown check
+    const matchesMode = (selectedMode === "all") || (partner.studyMode === selectedMode);
+
+    return matchesSearch && matchesSubject && matchesMode;
+  });
+
+  renderPartners(filtered);
+}
+
+// Attach Event Listeners to inputs
+if (searchInput) searchInput.addEventListener("input", filterPartners);
+if (subjectFilter) subjectFilter.addEventListener("change", filterPartners);
+if (modeFilter) modeFilter.addEventListener("change", filterPartners);
+
+if (resetFilterBtn) {
+  resetFilterBtn.addEventListener("click", function () {
+    searchInput.value = "";
+    subjectFilter.value = "all";
+    modeFilter.value = "all";
+    renderPartners(partnersList);
+    showToast("Filters reset to default.");
+  });
+}
+
+// ------------------------------------------------------------------------------
+// 6. ACTION HANDLERS: PARTNER REQUESTS & TOAST NOTIFICATION
+// ------------------------------------------------------------------------------
+
+/**
+ * Sends a study partner request to a student
+ * @param {number} partnerId
+ * @param {string} partnerName
+ */
+function sendPartnerRequest(partnerId, partnerName) {
+  showToast(`Study partner request sent to ${partnerName}!`);
+}
+
+/**
+ * Handles accepting or declining a pending study partner request
+ * @param {string} cardId
+ * @param {string} status ('accepted' | 'declined')
+ * @param {string} studentName
+ */
+function handleRequest(cardId, status, studentName) {
+  const cardElement = document.getElementById(cardId);
+  if (!cardElement) return;
+
+  if (status === "accepted") {
+    cardElement.style.borderLeft = "5px solid #10b981";
+    cardElement.innerHTML = `
+      <div style="padding: 0.5rem 0; color: #166534; font-weight: 600;">
+        &check; You accepted <strong>${studentName}</strong>'s study request! You can now message each other.
+      </div>
+    `;
+    showToast(`Connected with ${studentName}!`);
+  } else {
+    cardElement.style.opacity = "0.4";
+    cardElement.innerHTML = `
+      <div style="padding: 0.5rem 0; color: #991b1b;">
+        &times; Study request from ${studentName} was declined.
+      </div>
+    `;
+    showToast(`Request from ${studentName} declined.`);
+  }
+
+  // Update request count badge
+  if (pendingRequestCount > 0) {
+    pendingRequestCount--;
+    if (requestBadge) {
+      requestBadge.textContent = pendingRequestCount;
+      if (pendingRequestCount === 0) {
+        requestBadge.style.display = "none";
+      }
+    }
+  }
+}
+
+/**
+ * Previews student details in a quick notification
+ * @param {string} name
+ */
+function previewProfile(name) {
+  showToast(`Opening profile for ${name}...`);
+}
+
+// ------------------------------------------------------------------------------
+// 7. CHATBOX DEMO (DOM Element Creation & Event Handling)
+// ------------------------------------------------------------------------------
+function sendChatMessage(event) {
+  event.preventDefault(); // Prevents default form refresh
+  const chatInput = document.getElementById("chat-input");
+  const chatContainer = document.getElementById("chat-messages");
+
+  const messageText = chatInput.value.trim();
+  if (messageText === "") return;
+
+  // Create new message DOM element
+  const msgDiv = document.createElement("div");
+  msgDiv.className = "msg msg-sent";
+
+  const currentTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  msgDiv.innerHTML = `
+    <p>${messageText}</p>
+    <span class="msg-time">${currentTime}</span>
+  `;
+
+  chatContainer.appendChild(msgDiv);
+  chatInput.value = "";
+
+  // Auto-scroll chat box to bottom
+  chatContainer.scrollTop = chatContainer.scrollHeight;
+
+  // Simulated auto-reply after 1.5 seconds
+  setTimeout(function () {
+    const replyDiv = document.createElement("div");
+    replyDiv.className = "msg msg-received";
+    replyDiv.innerHTML = `
+      <p>Sounds great! Let's connect at our agreed time.</p>
+      <span class="msg-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+    `;
+    chatContainer.appendChild(replyDiv);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+  }, 1200);
+}
+
+// ------------------------------------------------------------------------------
+// 8. SAFETY & PRIVACY CONTROLS (Report & Block Handlers)
+// ------------------------------------------------------------------------------
+function reportUser(userName) {
+  const reason = prompt(`Please enter the reason for reporting ${userName}:`, "Inappropriate behavior or spam");
+  if (reason) {
+    showToast(`Report filed for ${userName}. Our campus admin will review it.`);
+  }
+}
+
+function blockUser(userName) {
+  const confirmBlock = confirm(`Are you sure you want to block ${userName}? They won't be able to send you study requests or messages.`);
+  if (confirmBlock) {
+    showToast(`${userName} has been blocked.`);
+  }
+}
+
+// ------------------------------------------------------------------------------
+// 9. PROFILE REGISTRATION HANDLER (Form Data Processing)
+// ------------------------------------------------------------------------------
+function handleProfileSubmit(event) {
+  event.preventDefault(); // Prevent page reload
+
+  // Extract form field values (String & Number data types)
+  const fullname = document.getElementById("fullname").value;
+  const primarySubject = document.getElementById("primary-subject").value;
+  const hours = Number(document.getElementById("study-hours").value);
+  const bestTime = document.getElementById("best-time").value;
+  const bio = document.getElementById("bio").value;
+
+  // Selected radio button for study mode
+  const studyMode = document.querySelector('input[name="study_mode"]:checked').value;
+
+  // Calculate initials (e.g., "Priya Sharma" -> "PS")
+  const nameParts = fullname.trim().split(" ");
+  let initials = nameParts[0][0].toUpperCase();
+  if (nameParts.length > 1) {
+    initials += nameParts[nameParts.length - 1][0].toUpperCase();
+  }
+
+  // Create a new student partner Object
+  const newPartner = {
+    id: partnersList.length + 1,
+    name: fullname,
+    initials: initials,
+    branch: "B.Tech CSE - 1st Sem",
+    primarySubject: primarySubject,
+    studyMode: studyMode,
+    availability: bestTime,
+    rating: 5.0,
+    hoursPerWeek: hours,
+    isVerified: true,
+    bio: bio
+  };
+
+  // Prepend to list (Array unshift)
+  partnersList.unshift(newPartner);
+
+  // Re-render partner cards to display new profile immediately
+  renderPartners(partnersList);
+
+  // Reset form and notify user
+  document.getElementById("profile-form").reset();
+  showToast(`Profile created successfully for ${fullname}!`);
+
+  // Smooth scroll back to find partners section
+  document.getElementById("find-partners").scrollIntoView({ behavior: "smooth" });
+}
+
+// ------------------------------------------------------------------------------
+// 10. TOAST NOTIFICATION UTILITY
+// ------------------------------------------------------------------------------
+let toastTimer = null;
+
+function showToast(message) {
+  if (!toastElement || !toastMessage) return;
+
+  toastMessage.textContent = message;
+  toastElement.classList.add("show");
+
+  // Clear existing timer if triggered quickly
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+  }
+
+  // Auto-hide after 3 seconds
+  toastTimer = setTimeout(function () {
+    toastElement.classList.remove("show");
+  }, 3000);
+}
+
+// ------------------------------------------------------------------------------
+// 11. INITIALIZATION ON PAGE LOAD
+// ------------------------------------------------------------------------------
+document.addEventListener("DOMContentLoaded", function () {
+  console.log(`${APP_NAME} initialized for 1st Semester B.Tech CSE.`);
+  renderPartners(partnersList);
+});
+
+  </script>
+</body>
+</html>
